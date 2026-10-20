@@ -42,7 +42,7 @@ public class AuthService {
 
     public void register(RegisterRequestDTO dto) {
         Optional<User> userOptional = this.repository.findByEmail(dto.email());
-        if(userOptional.isPresent()) {
+        if(userOptional.isPresent() || this.pendingUserRepository.existsByEmail(dto.email())) {
             throw new IllegalArgumentException("Email already registered");
         }
             PendingUser user = new PendingUser(dto.name(), dto.email(), passwordEncoder.encode(dto.password()));
@@ -72,4 +72,12 @@ public class AuthService {
         );
     }
 
+    public void resetPassword(String email, String newPassword){
+        User user = repository.findByEmail(email).orElseThrow(() -> new RuntimeException("user not found"));
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        repository.save(user);
+
+        return;
+    }
 }

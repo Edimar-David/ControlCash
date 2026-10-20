@@ -30,7 +30,9 @@ public class OtpController {
 
     @PostMapping("/verify")
     public ResponseEntity<?> verifyOtp(@RequestBody VerifyOtpDTO verifyOtp, HttpServletResponse httpServletResponse){
-        otpService.verify(verifyOtp.code(), verifyOtp.email());
+        if (otpService.verify(verifyOtp.code(), verifyOtp.email())){
+            otpService.activatePendingUser(verifyOtp.email());
+        }
 
         return authenticateUser(verifyOtp.email(), httpServletResponse);
     }

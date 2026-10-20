@@ -8,6 +8,7 @@ import com.novaStack.backend.service.CookieService;
 import com.novaStack.backend.service.OtpService;
 import jakarta.mail.MessagingException;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +40,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody RegisterRequestDTO dto, HttpServletResponse httpServletResponse) throws MessagingException, IOException {
+    public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequestDTO dto, HttpServletResponse httpServletResponse) throws MessagingException, IOException {
         service.register(dto);
         otpService.createOtp(dto.email(), "OtpEmailCreateAccount.html");
 
@@ -69,13 +70,22 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<Void> forgotPassword(@RequestBody ForgotPasswordRequestDTO forgotPassword) throws MessagingException, IOException {
-
-        System.out.println("Entrou no forgotPassword");
-
         service.ensureEmailExists(forgotPassword.email());
         otpService.createOtp(forgotPassword.email(), "OtpEmailForgotPassword.html");
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Void> resetPassword(@RequestBody ResetPasswordRequestDTO resetPassword){
+        if(otpService.verify(resetPassword.code(), resetPassword.email())){
+            service.resetPassword(resetPassword.email(), resetPassword.newPassword());
+
+            return ResponseEntity.noContent().build();
+        }
+
+
+        return ResponseEntity.badRequest().build();
     }
 }
 

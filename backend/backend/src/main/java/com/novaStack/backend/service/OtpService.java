@@ -56,25 +56,26 @@ public class OtpService {
         repository.deleteByTime(LocalDateTime.now());
     }
 
-    public void verify(String otp, String email) {
-        Optional<OtpCode> code = repository.findFirstByEmailOrderByIdDesc(email);
+    public void activatePendingUser(String email){
         PendingUser user = this.pendingUserRepository.findByEmail(email);
+
+        authService.activatePendingUser(user);
+        return;
+    }
+
+    public Boolean verify(String otp, String email) {
+        Optional<OtpCode> code = repository.findFirstByEmailOrderByIdDesc(email);
 
 
         if(code.isPresent()){
             if(code.get().getOtpHash().equals(otp)){
-                authService.activatePendingUser(user);
-                return;
+                return true;
             }
 
             throw new RuntimeException("codigo incorreto");
         }else{
             throw new RuntimeException("codigo não encontrado no banco de dados");
         }
-
-    }
-
-    public void forgotPassword(String email) {
 
     }
 }
