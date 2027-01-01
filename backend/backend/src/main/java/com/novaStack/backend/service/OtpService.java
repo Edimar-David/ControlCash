@@ -2,12 +2,9 @@ package com.novaStack.backend.service;
 
 import com.novaStack.backend.model.OtpCode;
 import com.novaStack.backend.model.PendingUser;
-import com.novaStack.backend.model.User;
 import com.novaStack.backend.repository.OtpRepository;
 import com.novaStack.backend.repository.PendingUserRepository;
-import com.novaStack.backend.repository.UserRepository;
 import jakarta.mail.MessagingException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
