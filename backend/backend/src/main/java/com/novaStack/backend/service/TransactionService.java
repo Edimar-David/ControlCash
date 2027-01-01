@@ -29,11 +29,8 @@ import java.util.stream.Collectors;
 public class TransactionService {
 
 
-    //@PersistenceContext
     EntityManager em;
-    //@Autowired
     TransactionRepository repository;
-//    @Autowired
     UserRepository userRepository;
 
     public TransactionService(EntityManager em, TransactionRepository repository, UserRepository userRepository) {
@@ -42,6 +39,7 @@ public class TransactionService {
         this.userRepository = userRepository;
     }
 
+
     public TransactionResponseDTO create(TransactionRequestDTO dto) {
 
             if(dto.amount().compareTo(BigDecimal.ZERO) > 0) {
@@ -49,14 +47,7 @@ public class TransactionService {
                 User user = this.findUser();
                 Transaction transaction = new Transaction(dto, user);
                 repository.save(transaction);
-                TransactionResponseDTO responseDTO = new TransactionResponseDTO(
-                        transaction.getId(),
-                        transaction.getType(),
-                        transaction.getDescription(),
-                        transaction.getAmount(),
-                        transaction.getCategory(),
-                        transaction.getDate()
-                );
+                TransactionResponseDTO responseDTO = this.convertTransactionToResponseDTO(transaction);
                 return responseDTO;
             }
             return null;
@@ -68,15 +59,9 @@ public class TransactionService {
         return allTransactions;
     }
 
-
-    public void delete(Long id) {
-        Transaction transaction = repository.findById(id).orElseThrow(() -> new RuntimeException());
-        repository.delete(transaction);
-
-    }
-
     public TransactionResponseDTO findById(Long id) {
-        Optional<Transaction> transactionOptional = repository.findById(id);
+        User user = this.findUser();
+        Optional<Transaction> transactionOptional = repository.findByIdAndUser(id, user);
             Transaction transaction = transactionOptional.get();
             TransactionResponseDTO dto = new TransactionResponseDTO(
                     transaction.getId(),
@@ -90,7 +75,8 @@ public class TransactionService {
     }
 
     public @Nullable TransactionResponseDTO update(Long id, TransactionRequestDTO dto) {
-        Transaction transaction = repository.findById(id).orElseThrow();
+        User user = this.findUser();
+        Transaction transaction = repository.findByIdAndUser(id, user).orElseThrow();
 
         transaction.setDescription(dto.description());
         transaction.setDate(dto.date());
@@ -100,8 +86,18 @@ public class TransactionService {
 
         repository.save(transaction);
 
-        return null;
+        TransactionResponseDTO responseDTO = this.convertTransactionToResponseDTO(transaction);
+        return responseDTO;
     }
+
+    public void delete(Long id) {
+        User user = this.findUser();
+        Transaction transaction = repository.findByIdAndUser(id, user).orElseThrow(() -> new RuntimeException());
+        repository.delete(transaction);
+
+    }
+
+
 
     public SummaryDTO summary(/*int month, int year*/) {
 
@@ -162,6 +158,20 @@ public class TransactionService {
 
         transactionsDTO.forEach(System.out::println);
         return transactionsDTO;
+    }
+
+
+
+    private TransactionResponseDTO convertTransactionToResponseDTO(Transaction transaction){
+        TransactionResponseDTO responseDTO = new TransactionResponseDTO(
+                transaction.getId(),
+                transaction.getType(),
+                transaction.getDescription(),
+                transaction.getAmount(),
+                transaction.getCategory(),
+                transaction.getDate()
+        );
+        return responseDTO;
     }
 
     private User findUser(){
