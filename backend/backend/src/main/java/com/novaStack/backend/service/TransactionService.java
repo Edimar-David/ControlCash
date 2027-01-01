@@ -15,9 +15,12 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -61,8 +64,10 @@ public class TransactionService {
 
     public TransactionResponseDTO findById(Long id) {
         User user = this.findUser();
-        Optional<Transaction> transactionOptional = repository.findByIdAndUser(id, user);
-            Transaction transaction = transactionOptional.get();
+        Transaction transaction = repository.findByIdAndUser(id, user)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Transação não encontrada."
+                ));
             TransactionResponseDTO dto = new TransactionResponseDTO(
                     transaction.getId(),
                     transaction.getType(),
@@ -74,9 +79,12 @@ public class TransactionService {
 
     }
 
-    public @Nullable TransactionResponseDTO update(Long id, TransactionRequestDTO dto) {
+    public TransactionResponseDTO update(Long id, TransactionRequestDTO dto) {
         User user = this.findUser();
-        Transaction transaction = repository.findByIdAndUser(id, user).orElseThrow();
+        Transaction transaction = repository.findByIdAndUser(id, user)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Transação não encontrada."
+                ));
 
         transaction.setDescription(dto.description());
         transaction.setDate(dto.date());
@@ -92,7 +100,10 @@ public class TransactionService {
 
     public void delete(Long id) {
         User user = this.findUser();
-        Transaction transaction = repository.findByIdAndUser(id, user).orElseThrow(() -> new RuntimeException());
+        Transaction transaction = repository.findByIdAndUser(id, user)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Transação não encontrada."
+                ));
         repository.delete(transaction);
 
     }

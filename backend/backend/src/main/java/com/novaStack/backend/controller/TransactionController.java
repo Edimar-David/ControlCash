@@ -53,13 +53,7 @@ public class TransactionController {
 
     @GetMapping("/{id:\\d+}")
     public ResponseEntity<?> findById(@PathVariable Long id) {
-        try {
-            TransactionResponseDTO responseDTO = service.findById(id);
-            return ResponseEntity.status(HttpStatus.ACCEPTED).body(responseDTO);
-        }catch (RuntimeException e) {
-            //new RuntimeException(e.getMessage());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
+            return ResponseEntity.ok(service.findById(id));
     }
 
 
