@@ -110,14 +110,14 @@ public class TransactionService {
 
 
 
-    public SummaryDTO summary(/*int month, int year*/) {
+    public SummaryDTO summary(int month, int year) {
 
         User user = this.findUser();
 
-//        LocalDate start = LocalDate.of(year, month, 1);
-//        LocalDate end = start.plusMonths(1);
+        LocalDate start = LocalDate.of(year, month, 1);
+        LocalDate end = start.plusMonths(1);
 
-        SummaryDTO summary = repository.findSummary(user /*, start, end */);
+        SummaryDTO summary = repository.findSummary(user , start, end );
         System.out.println(summary);
         return summary;
     }

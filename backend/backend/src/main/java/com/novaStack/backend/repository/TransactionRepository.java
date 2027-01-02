@@ -32,8 +32,10 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     )
     FROM Transaction t
     WHERE 
-       t.user = :user""")
-    SummaryDTO findSummary(User user /*, LocalDate start, LocalDate end*/);
+        t.user = :user AND 
+        t.date >= :start AND
+        t.date < :end""")
+    SummaryDTO findSummary(User user , LocalDate start, LocalDate end);
 
 
 
