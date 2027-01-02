@@ -3,6 +3,7 @@ package com.novaStack.backend.controller;
 
 import com.novaStack.backend.dto.auth.*;
 import com.novaStack.backend.infra.security.TokenService;
+import com.novaStack.backend.model.User;
 import com.novaStack.backend.service.AuthService;
 import com.novaStack.backend.service.CookieService;
 import com.novaStack.backend.service.OtpService;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -54,18 +56,20 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDTO> me(Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(new UserResponseDTO(user.getName()));
+    }
+
+
+
     @NonNull
     private ResponseEntity<UserResponseDTO> authenticateUser(AuthenticatedResponseDTO user, HttpServletResponse httpServletResponse) {
         String token = this.tokenService.generateToken(user.email());
         cookieService.createCookie(token, httpServletResponse);
 
         return ResponseEntity.ok(new UserResponseDTO(user.name()));
-    }
-
-    @GetMapping("/login")
-    public ResponseEntity<Void> deleteOtp(){
-        otpService.deleteOtp();
-        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/forgot-password")
