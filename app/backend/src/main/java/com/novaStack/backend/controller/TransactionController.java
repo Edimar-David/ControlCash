@@ -15,7 +15,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/transaction")
+@RequestMapping("/transactions")
 public class TransactionController {
 
     @Autowired
@@ -36,7 +36,7 @@ public class TransactionController {
 //    }
 
     @GetMapping("/summary")
-    public ResponseEntity<SummaryDTO> getSummary(@RequestParam int month, @RequestParam int year) {
+    public ResponseEntity<SummaryDTO> getSummary(@RequestParam(required = false) Integer month, @RequestParam(required = false) Integer year) {
 
        SummaryDTO summary = service.summary(month, year);
         return ResponseEntity.ok().body(summary);
