@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ControlCash — Controle de parcelas, assinaturas e do seu salário</title>
+  <meta name="description" content="Veja quanto do seu salário já está comprometido com parcelas e assinaturas e se a próxima compra cabe no bolso. Sem conectar o banco. Grátis para começar.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070709">
+  <!-- TODO antes de publicar: trocar pelo domínio real -->
+  <link rel="canonical" href="https://controlcash.exemplo.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="ControlCash">
+  <meta property="og:title" content="ControlCash — Seu salário já tem dono. Veja de quem.">
+  <meta property="og:description" content="Parcelas e assinaturas sob controle, sem conectar o banco. Saiba quanto do salário já está comprometido.">
+  <meta property="og:url" content="https://controlcash.exemplo.com.br/">
+  <!-- TODO: criar assets/og-image.png (1200x630) e apontar aqui -->
+  <meta property="og:image" content="https://controlcash.exemplo.com.br/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ControlCash — Controle de parcelas e assinaturas">
+  <meta name="twitter:description" content="Sem conectar o banco. Veja o comprometido do mês e decida antes de parcelar.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b5cff'/%3E%3Cpath d='M21 11a7 7 0 1 0 0 10' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ControlCash",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Controle financeiro pessoal com foco em parcelas e assinaturas, sem conectar o banco.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "BRL", "name": "Grátis" },
+      { "@type": "Offer", "price": "12.90", "priceCurrency": "BRL", "name": "Pro (em breve)" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Preciso conectar meu banco?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Você lança tudo manualmente. O ControlCash nunca pede senha de banco." } },
+      { "@type": "Question", "name": "Meus dados ficam seguros?", "acceptedAnswer": { "@type": "Answer", "text": "Login com código por e-mail e cada usuário só vê os próprios dados. Sem conexão com o banco, não há credencial bancária para vazar." } },
+      { "@type": "Question", "name": "Funciona para autônomo?", "acceptedAnswer": { "@type": "Answer", "text": "Funciona. Você lança o que entra no mês e vê quanto já está comprometido, mesmo com renda variável." } },
+      { "@type": "Question", "name": "Posso cancelar quando quiser?", "acceptedAnswer": { "@type": "Answer", "text": "Pode. O grátis não pede cartão e o Pro, quando existir, cancela dentro do app, sem fidelidade." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav" id="topo">
+    <div class="container nav-inner">
+      <a class="logo" href="#topo" aria-label="ControlCash — início">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="18" height="18"><path d="M21 11a7 7 0 1 0 0 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+        </span>
+        ControlCash
+      </a>
+      <nav class="nav-links" aria-label="Seções da página">
+        <a href="#problema">Problema</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#diferencial">Diferencial</a>
+        <a href="#precos">Preços</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <a class="btn btn-primary btn-small" data-app-link href="#">Criar conta grátis</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Parcelas e assinaturas sob controle</p>
+          <h1 class="reveal" style="--d:.06s">Seu salário já tem dono. <span class="accent">Veja de quem.</span></h1>
+          <p class="lead reveal" style="--d:.12s">Quanto do seu salário já está comprometido — e se a próxima compra cabe. Sem conectar o banco.</p>
+          <div class="hero-ctas reveal" style="--d:.18s">
+            <a class="btn btn-primary" data-app-link href="#">Criar conta grátis</a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+          </div>
+          <p class="hero-note reveal" style="--d:.24s">Grátis para começar · Sem cartão · Cancele quando quiser</p>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.15s" aria-hidden="true">
+          <div class="phone" id="phone-hero">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="app-top">
+                <div>
+                  <p class="app-hello">Olá, Ana</p>
+                  <p class="app-month">Janeiro de 2027</p>
+                </div>
+                <span class="app-avatar">A</span>
+              </div>
+              <div class="balance-card">
+                <p class="balance-label">Livre neste mês</p>
+                <p class="balance-value">R$ <span data-count="1842">0</span>,00</p>
+                <span class="balance-pill">de R$ 4.200,00 de renda</span>
+              </div>
+              <div class="commit-card">
+                <div class="commit-head">
+                  <span>Comprometido</span>
+                  <strong><span data-count="56">0</span>%</strong>
+                </div>
+                <div class="bar"><span class="bar-fill" data-bar="56"></span></div>
+                <p class="commit-note">R$ 2.358,00 já têm destino certo</p>
+              </div>
+              <ul class="app-list">
+                <li><span class="app-ico ico-blue"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="app-item"><strong>Cartão principal</strong><small>Parcela 4 de 10 · dia 10</small></span><strong class="app-amount">R$ 412</strong></li>
+                <li><span class="app-ico ico-dark"><svg viewBox="0 0 24 24"><path d="M5 8l7-4 7 4v8l-7 4-7-4V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="app-item"><strong>Celular</strong><small>Parcela 7 de 12 · dia 15</small></span><strong class="app-amount">R$ 189</strong></li>
+                <li><span class="app-ico ico-soft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg></span><span class="app-item"><strong>Streaming + música</strong><small>2 assinaturas · dia 20</small></span><strong class="app-amount">R$ 55</strong></li>
+              </ul>
+              <div class="app-verdict">
+                <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Uma compra de <strong>R$ 120/mês</strong> ainda cabe.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Sem conectar o banco</span><span>Parcelas sob controle</span><span>Assinaturas visíveis</span><span>Salário comprometido em %</span><span>Decida antes de parcelar</span>
+          <span>Sem conectar o banco</span><span>Parcelas sob controle</span><span>Assinaturas visíveis</span><span>Salário comprometido em %</span><span>Decida antes de parcelar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="section" id="problema">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">O problema</p>
+          <h2>O salário cai. E já foi.</h2>
+        </div>
+        <div class="cards-3">
+          <article class="card reveal">
+            <span class="card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h3>Parcelas sobrepostas</h3>
+            <p>Cada “só R$ 89/mês” parece pouco. Somadas, comem metade do salário.</p>
+          </article>
+          <article class="card reveal" style="--d:.09s">
+            <span class="card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Assinatura esquecida</h3>
+            <p>Streaming, música, nuvem. Pequenas, mensais e silenciosas.</p>
+          </article>
+          <article class="card reveal" style="--d:.18s">
+            <span class="card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></span>
+            <h3>“Será que cabe?”</h3>
+            <p>Sem ver os próximos meses, toda compra nova é uma aposta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section section-alt" id="como-funciona">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2>Antes de parcelar, <span class="accent">saiba se cabe.</span></h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num">1</span>
+            <h3>Lance entradas e saídas</h3>
+            <p>Receitas e despesas em segundos. Sem senha de banco.</p>
+          </article>
+          <article class="step reveal" style="--d:.09s">
+            <span class="step-num">2</span>
+            <h3>Cadastre parcelas e assinaturas</h3>
+            <p>Valor, parcelas restantes e vencimento. O resto é automático.</p>
+          </article>
+          <article class="step reveal" style="--d:.18s">
+            <span class="step-num">3</span>
+            <h3>Veja o comprometido</h3>
+            <p>Quanto já tem dono, quanto sobra e quando você respira.</p>
+          </article>
+        </div>
+        <div class="section-cta reveal">
+          <a class="btn btn-primary" data-app-link href="#">Criar conta grátis</a>
+          <p>Sem cartão. Sem conectar o banco.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAL ============ -->
+    <section class="section" id="diferencial">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Por que o ControlCash</p>
+          <h2>Outros olham o passado. <span class="accent">Este, o que vem.</span></h2>
+        </div>
+        <div class="compare reveal" role="table" aria-label="Comparativo entre ControlCash, planilha e aplicativo que conecta o banco">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader" class="compare-us">ControlCash</span>
+            <span role="columnheader">Planilha</span>
+            <span role="columnheader">App que conecta o banco</span>
+          </div>
+          <div class="compare-row" role="row">
+            <span role="cell" class="compare-label">Salário comprometido em %</span>
+            <span role="cell" class="compare-us"><svg viewBox="0 0 24 24" aria-label="Sim"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span role="cell">Se montar a fórmula</span>
+            <span role="cell">Raramente</span>
+          </div>
+          <div class="compare-row" role="row">
+            <span role="cell" class="compare-label">Parcelas dos próximos meses</span>
+            <span role="cell" class="compare-us"><svg viewBox="0 0 24 24" aria-label="Sim"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span role="cell">Manual</span>
+            <span role="cell">Só o que já caiu</span>
+          </div>
+          <div class="compare-row" role="row">
+            <span role="cell" class="compare-label">Senha do banco</span>
+            <span role="cell" class="compare-us"><strong>Nunca</strong></span>
+            <span role="cell">Não</span>
+            <span role="cell">Sim</span>
+          </div>
+          <div class="compare-row" role="row">
+            <span role="cell" class="compare-label">Tempo para começar</span>
+            <span role="cell" class="compare-us"><strong>Minutos</strong></span>
+            <span role="cell">Horas</span>
+            <span role="cell">Cadastro + sync</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNCIONALIDADES ============ -->
+    <section class="section section-alt" id="funcionalidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">No app</p>
+          <h2>Começa simples. <span class="accent">Cresce com você.</span></h2>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <span class="tag tag-now">Disponível</span>
+            <h3>Receitas, despesas e resumo</h3>
+            <p>Entrou, saiu, sobrou. Direto ao ponto.</p>
+          </article>
+          <article class="feature reveal" style="--d:.09s">
+            <span class="tag tag-soon">Em breve</span>
+            <h3>Parcelas e assinaturas</h3>
+            <p>Todos os compromissos futuros num lugar só.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="tag tag-soon">Em breve</span>
+            <h3>Análise e calendário</h3>
+            <p>Onde o mês aperta e quando cada parcela acaba.</p>
+          </article>
+          <article class="feature reveal" style="--d:.09s">
+            <span class="tag tag-soon">Em breve</span>
+            <h3>Simulador “Cabe no meu bolso?”</h3>
+            <p>Cabe, apertado ou não cabe — antes de comprar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREÇOS ============ -->
+    <section class="section" id="precos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Preços</p>
+          <h2>Grátis para começar.</h2>
+        </div>
+        <div class="pricing">
+          <article class="price-card reveal">
+            <h3>Grátis</h3>
+            <p class="price"><span class="price-currency">R$</span> 0</p>
+            <p class="price-note">para sempre, sem cartão</p>
+            <ul>
+              <li>Receitas e despesas ilimitadas</li>
+              <li>Resumo do mês</li>
+              <li>Login com código no e-mail</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" data-app-link href="#">Criar conta grátis</a>
+          </article>
+          <article class="price-card price-featured reveal" style="--d:.09s">
+            <span class="tag tag-pro">Em breve</span>
+            <h3>Pro</h3>
+            <p class="price"><span class="price-currency">R$</span> 12,90<span class="price-period">/mês</span></p>
+            <p class="price-note">menos que uma assinatura esquecida</p>
+            <ul>
+              <li>Tudo do grátis</li>
+              <li>Parcelas e assinaturas</li>
+              <li>Simulador e análise</li>
+            </ul>
+            <a class="btn btn-primary btn-block" data-app-link href="#">Começar pelo grátis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Perguntas</p>
+          <h2>Antes de criar sua conta</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Preciso conectar meu banco?</summary>
+            <p>Não. Você lança tudo manualmente. Nunca pedimos senha de banco.</p>
+          </details>
+          <details>
+            <summary>Meus dados ficam seguros?</summary>
+            <p>Login com código por e-mail e cada usuário só vê os próprios dados.</p>
+          </details>
+          <details>
+            <summary>Funciona para autônomo?</summary>
+            <p>Funciona. Lance o que entra no mês e veja quanto já está comprometido.</p>
+          </details>
+          <details>
+            <summary>Já tenho planilha. Por que trocar?</summary>
+            <p>Aqui você cadastra a parcela uma vez. O mapa dos próximos meses é automático.</p>
+          </details>
+          <details>
+            <summary>Posso cancelar quando quiser?</summary>
+            <p>Pode. Sem cartão no grátis, sem fidelidade no Pro.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final-cta">
+      <div class="container reveal">
+        <h2>Veja para onde seu salário já foi. <span class="accent">Antes de ele cair.</span></h2>
+        <a class="btn btn-primary btn-large" data-app-link href="#">Criar conta grátis</a>
+        <p class="final-note">Sem conectar o banco · Sem cartão · Cancele quando quiser</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="#topo" aria-label="ControlCash — voltar ao topo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="18" height="18"><path d="M21 11a7 7 0 1 0 0 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+          </span>
+          ControlCash
+        </a>
+        <p class="footer-tag">Parcelas e assinaturas sob controle, sem conectar o banco.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#diferencial">Diferencial</a>
+        <a href="#precos">Preços</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <div>
+        <a class="btn btn-primary btn-small" data-app-link href="#">Criar conta grátis</a>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <p>© <span id="year">2027</span> ControlCash. Feito no Brasil.</p>
+      <!-- TODO: páginas de privacidade/termos antes de publicar -->
+      <p><a href="#">Privacidade</a> · <a href="#">Termos</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

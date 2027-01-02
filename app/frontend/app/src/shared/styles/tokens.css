@@ -1,0 +1,18 @@
+/* Tokens do front antigo do Edimar (ControlCash---frontEnd) */
+:root {
+  --black: #09090b;
+  --graphite: #18181b;
+  --graphite-2: #1f1f23;
+  --white: #fafafa;
+  --paper: #f6f8fc;
+  --ink: #09090b;
+  --muted: #a1a1aa;
+  --blue: #4f8cff;
+  --blue-soft: #dbe9ff;
+  --green: #22c55e;
+  --danger: #ef4444;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+  --sheet-time: 340ms;
+  --sheet-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
