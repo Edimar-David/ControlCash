@@ -5,6 +5,7 @@ import com.novaStack.backend.dto.transactions.TransactionRequestDTO;
 import com.novaStack.backend.dto.transactions.TransactionResponseDTO;
 import com.novaStack.backend.model.TYPE;
 import com.novaStack.backend.service.TransactionService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class TransactionController {
 
 
     @PostMapping
-    public ResponseEntity<TransactionResponseDTO> create(@RequestBody TransactionRequestDTO dto){
+    public ResponseEntity<TransactionResponseDTO> create(@Valid @RequestBody TransactionRequestDTO dto){
 
         TransactionResponseDTO response = service.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -58,7 +59,7 @@ public class TransactionController {
 
 
     @PutMapping("/{id:\\d+}")
-    public ResponseEntity<TransactionResponseDTO> update(@PathVariable Long id, @RequestBody TransactionRequestDTO dto) {
+    public ResponseEntity<TransactionResponseDTO> update(@PathVariable Long id, @Valid @RequestBody TransactionRequestDTO dto) {
 
         TransactionResponseDTO transaction = service.update(id, dto);
         return ResponseEntity.ok().body(transaction);
