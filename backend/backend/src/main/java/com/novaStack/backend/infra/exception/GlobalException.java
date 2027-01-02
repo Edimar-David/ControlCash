@@ -15,7 +15,6 @@ public class GlobalException {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ResponseError> catchGlobalException(Exception ex){
-        System.out.println(ex.getMessage());
         ResponseError response = new ResponseError(
                 "An unexpected error occurred",
                 HttpStatus.INTERNAL_SERVER_ERROR,
@@ -23,6 +22,7 @@ public class GlobalException {
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
+
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ResponseError> handleResponseStatus(ResponseStatusException ex) {
@@ -56,5 +56,6 @@ public class GlobalException {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
 }
 
